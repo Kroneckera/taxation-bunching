@@ -1,0 +1,17 @@
+tutorials/runs/
+results/
+logs/
+*.log
+*.out
+*.err
+*.pyc
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+data/cache/
+data/price_grid_cache/
+data/z_cache/
+data/z_cache_test/
+frontend/plot/__pycache__/
+scripts/cli/__pycache__/
+figures/

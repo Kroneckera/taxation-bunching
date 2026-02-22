@@ -1,0 +1,43 @@
+[experiment]
+mode = "2d"
+id = "psd_n100_uniform_g1_oo0"
+description = "PSD experiment variant, N=100, uniform, gamma=1, no outside option, promise level 0.0."
+
+[paths]
+runs_root = "tutorials/runs"
+
+[input]
+distribution = "uniform"
+grid_size = 100
+pc_bounds = [0.5, 1.0]
+pm_bounds = [0.5, 1.0]
+npz_path = ""
+use_z = true
+
+[model]
+gamma = 1.0
+zeta = 0.7142857142857143
+outside_option = "none"
+promise_level = 0.0
+c_lower = "none"
+
+[solver]
+solver = "mosek"
+psd = true
+enforce_ic = false
+reuse_solution = true
+schedule_init_error = 0.8
+schedule_final_error = 2e-8
+schedule_rate = 0.25
+schedule_update_ic = false
+schedule_ic_update_threshold = 0.0
+schedule_new_ic_threshold = 1e18
+schedule_old_ic_threshold = 1e18
+schedule_num_points_multiplier = 2
+x_prior_ub = 2.0
+x_lower_bound = 1e-7
+c_prior_ub = 2.0
+
+[plots]
+enabled = true
+dpi = 300

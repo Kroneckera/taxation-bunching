@@ -1,0 +1,28 @@
+title = "Baseline calibration for Figures 3, 5, 6"
+
+# Policy
+tau = 0.30               # Proportional tax rate T(w) = tau * w (Section 6.2)
+
+# Preferences / technology
+# zeta governs disutility curvature wrt effort; rho = 2 / zeta in data pipeline
+zeta = 0.714             # Implies rho ≈ 2.8 used in data -> prices transform
+rho  = 2.8
+
+# Consumption utility curvature (gamma ≈ 1 → log utility)
+# The code treats gamma < 0.999 as CRRA; gamma ≥ 0.999 uses log.
+gamma = 1.0
+
+# Grid / model
+N = 50                   # Grid size for (pc, pm)
+use_psd = true           # Use PSD (convexity) schedule by default
+
+# Constraints
+U_floor = 0.0            # Participation (individual utility) floor U̲
+c_floor = 0.0            # Consumption floor c̲
+
+# z (productivity) distribution handling
+z_grid = 1000            # Number of points if/when discretizing z
+
+# Bandwidth sweep for Figure 3 (FFTKDE)
+bandwidths = [0.02, 0.03, 0.05]
+

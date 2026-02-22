@@ -1,0 +1,55 @@
+[experiment]
+id = "benchmark_psd_n200_empirical_g1_z_mosek_tuned"
+description = "PSD benchmark variant (IC via PSD), N=200, empirical with z, gamma=1, no outside option, promise keeping 0.0 (Mosek, tuned priors)."
+run_solver = true
+
+[paths]
+runs_root = "tutorials/runs"
+
+[uniform]
+grid_size = 200
+pc_bounds = [0.5, 1.0]
+pm_bounds = [0.5, 1.0]
+gammas = []
+
+[empirical]
+grid_size = 200
+gammas = [1.0]
+use_z = true
+npz_path = ""
+npz_template = "price_grid_with_z_N{N}.npz"
+npz_search_paths = ["data/processed", "data"]
+auto_generate = true
+data_file = "data/acs_individual_5pct_tau030_eta11.dta"
+bandwidth = 0.03
+lower_quantile = 0.05
+upper_quantile = 1.0
+z_grid_size = 10000
+z_bandwidth = 0.01
+z_lower_quantile = 0.01
+z_upper_quantile = 0.99
+cache_dir = "data/cache/price_grid"
+
+[solver]
+solver = "mosek"
+psd = true
+enforce_ic = false
+reuse_solution = true
+outside_option = "none"
+promise_level = 0.0
+c_lower = "none"
+x_lower_bound = 1e-9
+x_prior_ub = 10.0
+c_prior_ub = 1.5
+schedule_init_error = 0.8
+schedule_final_error = 2e-8
+schedule_rate = 0.25
+schedule_update_ic = false
+schedule_ic_update_threshold = 0.0
+schedule_new_ic_threshold = 1e18
+schedule_old_ic_threshold = 1e18
+schedule_num_points_multiplier = 2
+
+[plots]
+enabled = true
+dpi = 300

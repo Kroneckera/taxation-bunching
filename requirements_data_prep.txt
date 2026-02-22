@@ -1,0 +1,27 @@
+# Python Dependencies for Data Preparation Script (prepare_kde_data.py)
+#
+# Install all dependencies with:
+#   pip install -r requirements_data_prep.txt
+#
+# Or install individually:
+#   pip install numpy scipy pandas pyreadstat tqdm
+
+# Core numerical computing
+numpy>=1.20.0
+
+# Scientific computing and statistics (includes gaussian_kde for weighted KDE)
+scipy>=1.7.0
+
+# Data manipulation
+pandas>=1.3.0
+
+# Reading Stata .dta files (recommended)
+pyreadstat>=1.1.0
+
+# Progress bars
+tqdm>=4.60.0
+
+# Optional: For faster linear algebra operations
+# Uncomment if needed:
+# mkl>=2021.0  # Intel Math Kernel Library (for Intel CPUs)
+# openblas>=0.3.0  # OpenBLAS (for AMD/ARM CPUs)

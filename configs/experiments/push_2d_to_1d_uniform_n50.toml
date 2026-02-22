@@ -1,0 +1,42 @@
+[experiment]
+id = "push_2d_to_1d_uniform_n50"
+description = "2D->1D pushforward + KDE (uniform N=50, no solve)."
+run_prepare = true
+run_solve = false
+
+[paths]
+runs_root = "tutorials/runs"
+
+[inputs]
+dist = "uniform"
+mode = "grid"
+grid_size = 50
+pc_bounds = [0.5, 1.0]
+pm_bounds = [0.5, 1.0]
+normalize_pi_2d = true
+normalize_weights = true
+
+[pushforward]
+rho = 2.8
+grid_M = 5000
+grid_min = "auto"
+grid_max = "auto"
+
+[kde]
+bandwidth = 0.03
+normalize_pi = "none"
+
+[solver]
+solver = "gurobi"
+gamma = 0.0
+U_bar = 0.0
+U = "none"
+c_prior_ub = 500.0
+x_prior_ub = 500.0
+schedule_init_error = 0.8
+schedule_final_error = 1e-8
+schedule_rate = 0.25
+
+[plots]
+enabled = true
+dpi = 300

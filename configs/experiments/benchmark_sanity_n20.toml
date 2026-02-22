@@ -1,0 +1,53 @@
+[experiment]
+id = "benchmark_sanity_n20"
+description = "Sanity check benchmark suite with N=20."
+run_solver = false
+
+[paths]
+runs_root = "tutorials/runs"
+
+[uniform]
+grid_size = 20
+pc_bounds = [0.5, 1.0]
+pm_bounds = [0.5, 1.0]
+gammas = [0.0]
+
+[empirical]
+grid_size = 20
+gammas = [0.0]
+npz_path = ""
+npz_template = "price_grid_with_z_N{N}.npz"
+npz_search_paths = ["data/processed", "data"]
+auto_generate = true
+data_file = "data/acs_individual_5pct_tau030_eta11.dta"
+bandwidth = 0.03
+lower_quantile = 0.05
+upper_quantile = 1.0
+z_grid_size = 10000
+z_bandwidth = 0.01
+z_lower_quantile = 0.01
+z_upper_quantile = 0.99
+cache_dir = "data/cache/price_grid"
+
+[solver]
+solver = "gurobi"
+psd = false
+enforce_ic = false
+reuse_solution = true
+outside_option = 0.0
+x_prior_ub = 50.0
+x_lower_bound = 1e-7
+c_prior_ub = 50.0
+c_lower = "none"
+schedule_init_error = 0.8
+schedule_final_error = 1e-8
+schedule_rate = 0.25
+schedule_update_ic = false
+schedule_ic_update_threshold = 0.0
+schedule_new_ic_threshold = 1e18
+schedule_old_ic_threshold = 1e18
+schedule_num_points_multiplier = 2
+
+[plots]
+enabled = true
+dpi = 300

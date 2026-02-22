@@ -1,0 +1,46 @@
+[experiment]
+id = "data_generation_sweeps"
+data_file = "data/acs_individual_5pct_tau030_eta11.dta"
+rho = 2.8
+cache_dir = "data/cache/price_grid"
+include_z = true
+z_grid_size = 10000
+z_bandwidth = 0.01
+z_lower_quantile = 0.01
+z_upper_quantile = 0.99
+
+[plots]
+enabled = true
+log_scale = false
+dpi = 300
+fail_on_error = false
+
+[sweeps.smoothing]
+grid_size = 50
+lower_quantile = 0.05
+upper_quantile = 1.0
+bandwidths = [0.02, 0.03, 0.05]
+z_bandwidths = [0.005, 0.01, 0.02]
+z_price_bandwidth = 0.03
+
+[sweeps.thresholding]
+grid_size = 50
+bandwidth = 0.03
+price_pairs = [
+  { lower = 0.00, upper = 1.00 },
+  { lower = 0.05, upper = 1.00 },
+  { lower = 0.10, upper = 1.00 }
+]
+z_pairs = [
+  { lower = 0.00, upper = 1.00 },
+  { lower = 0.01, upper = 0.99 },
+  { lower = 0.05, upper = 0.95 }
+]
+z_price_lower_quantile = 0.05
+z_price_upper_quantile = 1.00
+
+[sweeps.grid_size]
+bandwidth = 0.03
+lower_quantile = 0.05
+upper_quantile = 1.0
+grid_sizes = [20, 50, 100, 200]

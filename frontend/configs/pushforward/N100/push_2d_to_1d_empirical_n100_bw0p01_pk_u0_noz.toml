@@ -1,0 +1,43 @@
+[experiment]
+id = "push_2d_to_1d_empirical_n100_bw0p01_pk_u0_noz"
+description = "2D->1D pushforward + KDE + solve (empirical N=100, bw=0.01, no z, promise keeping from no-z 2D run, U>=0)."
+run_prepare = true
+run_solve = true
+
+[paths]
+runs_root = "tutorials/runs"
+
+[inputs]
+dist = "empirical"
+mode = "grid"
+grid_size = 100
+npz_path = ""
+npz_template = "price_grid_with_z_N{N}.npz"
+npz_search_paths = ["data/processed", "data"]
+normalize_pi_2d = true
+normalize_weights = true
+
+[pushforward]
+rho = 2.8
+grid_M = 10000
+grid_min = "auto"
+grid_max = "auto"
+
+[kde]
+bandwidths = [0.01]
+normalize_pi = "none"
+
+[solver]
+solver = "gurobi"
+gamma = 0.0
+U_bar = 0.0
+U = 0.10369405
+c_prior_ub = 500.0
+x_prior_ub = 500.0
+schedule_init_error = 0.8
+schedule_final_error = 1e-7
+schedule_rate = 0.25
+
+[plots]
+enabled = true
+dpi = 300

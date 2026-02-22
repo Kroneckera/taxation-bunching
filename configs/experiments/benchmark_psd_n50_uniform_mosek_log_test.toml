@@ -1,0 +1,43 @@
+[experiment]
+id = "benchmark_psd_n50_uniform_mosek_log_test"
+description = "N=50 uniform PSD run with Mosek logging enabled (scratch run to validate solver logs)."
+run_solver = true
+
+[paths]
+runs_root = "tutorials/runs"
+
+[uniform]
+grid_size = 50
+pc_bounds = [0.5, 1.0]
+pm_bounds = [0.5, 1.0]
+gammas = [0.0]
+
+[empirical]
+grid_size = 50
+gammas = []
+use_z = false
+
+[solver]
+solver = "mosek"
+psd = true
+enforce_ic = false
+reuse_solution = false
+outside_option = 0.0
+promise_level = 0.0
+c_lower = "none"
+x_lower_bound = 1e-7
+x_prior_ub = 50.0
+c_prior_ub = 50.0
+schedule_init_error = 0.8
+schedule_final_error = 1e-2
+schedule_rate = 0.25
+schedule_update_ic = false
+schedule_ic_update_threshold = 0.0
+schedule_new_ic_threshold = 1e18
+schedule_old_ic_threshold = 1e18
+schedule_num_points_multiplier = 2
+checkpoint_each_iter = true
+checkpoint_dir = "solutions/solver/checkpoints"
+
+[plots]
+enabled = false

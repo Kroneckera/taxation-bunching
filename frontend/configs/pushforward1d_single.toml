@@ -1,0 +1,63 @@
+[experiment]
+mode = "pushforward1d"
+id = "pushforward1d_empirical_n100_z"
+description = "Single 2D->1D pushforward run with z-enabled empirical inputs."
+run_prepare = true
+run_solve = true
+
+[paths]
+runs_root = "tutorials/runs"
+
+[input]
+# distribution: uniform | empirical
+distribution = "empirical"
+# input_mode: grid | samples
+input_mode = "grid"
+grid_size = 100
+
+# Required when distribution="empirical" and input_mode="grid".
+npz_path = "data/price_grid_with_z_N100.npz"
+# If true, NPZ must include z_vals and z_dist and 1D solve uses fixed negative matching by p.
+use_z = true
+
+# Required when input_mode="samples".
+samples_path = ""
+
+# Used when distribution="uniform" and input_mode="grid".
+pc_bounds = [0.5, 1.0]
+pm_bounds = [0.5, 1.0]
+
+normalize_pi_2d = true
+normalize_weights = true
+# Optional existing prebuilt 1D inputs file. If empty, defaults to solutions/inputs/inputs_1d.jld2.
+inputs_1d_path = ""
+
+[pushforward]
+rho = 2.8
+grid_M = 20000
+# Use "auto" for automatic min/max from data
+grid_min = "auto"
+grid_max = "auto"
+
+[kde]
+bandwidth = 0.01
+# normalize_pi: none | sum | integral
+normalize_pi = "none"
+
+[model]
+gamma = 0.0
+zeta = 0.7142857142857143
+U_bar = 0.0
+U = "none"
+c_prior_ub = 500.0
+x_prior_ub = 500.0
+
+[solver]
+solver = "highs"
+schedule_init_error = 0.8
+schedule_final_error = 1e-7
+schedule_rate = 0.25
+
+[plots]
+enabled = true
+dpi = 300

@@ -1,0 +1,48 @@
+[experiment]
+mode = "pushforward1d"
+id = "pushforward1d_empirical_n200_g0_z_kde_bw0p006"
+description = "Prepare-only 2D->1D pushforward KDE for empirical N=200 with z (bw=0.006, no solve)."
+run_prepare = true
+run_solve = false
+
+[paths]
+runs_root = "tutorials/runs"
+
+[input]
+distribution = "empirical"
+input_mode = "grid"
+grid_size = 200
+npz_path = "data/price_grid_with_z_N200.npz"
+use_z = true
+samples_path = ""
+normalize_pi_2d = true
+normalize_weights = true
+inputs_1d_path = ""
+
+[pushforward]
+rho = 2.8
+grid_M = 20000
+grid_min = "auto"
+grid_max = "auto"
+
+[kde]
+bandwidth = 0.006
+normalize_pi = "none"
+
+[model]
+gamma = 0.0
+zeta = 0.7142857142857143
+U_bar = 0.0
+U = "none"
+c_prior_ub = 500.0
+x_prior_ub = 500.0
+
+[solver]
+solver = "gurobi"
+schedule_init_error = 0.8
+schedule_final_error = 1e-7
+schedule_rate = 0.25
+
+[plots]
+enabled = true
+dpi = 300

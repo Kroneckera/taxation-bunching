@@ -1,0 +1,56 @@
+[experiment]
+id = "benchmark_ic_n50_psd_uniform_g0_mosek_precise"
+description = "N=50 PSD run with Mosek, uniform gamma=0, tighter schedule_final_error."
+run_solver = true
+
+[paths]
+runs_root = "tutorials/runs"
+
+[uniform]
+grid_size = 50
+pc_bounds = [0.5, 1.0]
+pm_bounds = [0.5, 1.0]
+gammas = [0.0]
+
+[empirical]
+grid_size = 50
+gammas = []
+use_z = true
+npz_path = ""
+npz_template = "price_grid_with_z_N{N}.npz"
+npz_search_paths = ["data/processed", "data"]
+auto_generate = true
+data_file = "data/acs_individual_5pct_tau030_eta11.dta"
+bandwidth = 0.03
+lower_quantile = 0.05
+upper_quantile = 1.0
+z_grid_size = 10000
+z_bandwidth = 0.01
+z_lower_quantile = 0.01
+z_upper_quantile = 0.99
+cache_dir = "data/cache/price_grid"
+
+[solver]
+solver = "mosek"
+psd = true
+enforce_ic = false
+reuse_solution = true
+outside_option = "none"
+c_lower = "none"
+x_lower_bound = 1e-4
+x_prior_ub = 2.0
+c_prior_ub = 2.0
+schedule_init_error = 0.8
+schedule_final_error = 1e-8
+schedule_rate = 0.5
+schedule_update_ic = false
+schedule_ic_update_threshold = 0.0
+schedule_new_ic_threshold = 1e18
+schedule_old_ic_threshold = 1e18
+schedule_num_points_multiplier = 2
+x_node_points = 12
+c_node_points = 8
+
+[plots]
+enabled = true
+dpi = 300

@@ -1,0 +1,25 @@
+[paths]
+data_file = "data/acs_individual_5pct_tau030_eta11.dta"
+output = "data/price_grid_with_z_N100.npz"
+cache_dir = "data/cache/price_grid"
+z_file = ""
+
+[price]
+grid_size = 100
+bandwidth = 0.03
+lower_quantile = 0.05
+upper_quantile = 1.0
+rho = 2.8
+
+[runtime]
+use_resampling = false
+max_samples = 100000
+force_recompute = false
+verbose = true
+
+[z]
+enabled = true
+grid_size = 10000
+bandwidth = 0.01
+lower_quantile = 0.01
+upper_quantile = 0.99
